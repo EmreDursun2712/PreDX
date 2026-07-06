@@ -1,0 +1,3 @@
+group,n,prevalence,threshold,bal_acc_0.5,bal_acc_grp,brier_raw,brier_recal,bal_acc_gain,brier_gain
+Female,2728,0.417,0.451,0.758,0.764,0.1663,0.1624,0.006,0.0039
+Male,2533,0.463,0.497,0.729,0.733,0.1835,0.1783,0.004,0.0052

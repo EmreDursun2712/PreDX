@@ -6,6 +6,25 @@ versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added — Phase 1: scientific rigor
+- `src/eval/stats.py` — DeLong paired test for AUROC differences + single-AUROC
+  CI (fast O(n log n) midrank; AUROC matches sklearn to 1e-9).
+- `src/eval/survey_weighted.py` — population-representative prevalence/AUROC/Brier
+  with a stratified PSU cluster bootstrap (uses `WTMEC2YR`/`SDMVSTRA`/`SDMVPSU`).
+- `src/eval/clinical_utility.py` — operating-point table, Youden threshold, and
+  decision-curve analysis (net benefit vs treat-all/none).
+- `src/features/imputation.py` — configurable preprocessor with a MICE
+  (`IterativeImputer`) option, drop-in for the training scripts' preprocessor.
+- `src/models/tune.py` — nested k-fold CV + hyperparameter search (Optuna with a
+  scikit-learn `RandomizedSearchCV` fallback).
+- `src/eval/fairness.py` — fairness *mitigation*: group-specific thresholds +
+  per-group isotonic recalibration + re-audit.
+- `src/eval/rigor_demo.py` — end-to-end demo of all of the above on real NHANES
+  data (`make rigor`); writes `outputs/rigor_*`.
+- `tests/` — 21 unit tests for the pure functions (all passing).
+- `reports/scientific_rigor.md` — write-up with the demo results and caveats.
+- `Makefile`: `tune`, `rigor` targets; `optuna` added to the `train` extra.
+
 ### Changed
 - Rebranded the project to **PreDx** (folder `Group13_AML_FinalProject_DiabetesProject`
   → `PreDx`; package `diabetes-risk` → `predx`; README/LICENSE/Docker/Makefile

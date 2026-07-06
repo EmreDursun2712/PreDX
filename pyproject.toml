@@ -32,6 +32,7 @@ dependencies = [
 train = [
     "shap==0.46.0",
     "seaborn==0.13.2",
+    "optuna>=3.6,<5.0",   # hyperparameter search (tune.py falls back to sklearn if absent)
 ]
 # Developer tooling: lint, type-check, test, hooks, data-schema validation.
 dev = [

@@ -43,6 +43,13 @@ eval:  ## Bootstrap CIs, calibration CV, subgroup audit (resumable)
 rebuild-models:  ## Rebuild app models against the local scikit-learn
 	$(PYTHON) -m src.app.rebuild_models
 
+# ── Phase 1: scientific rigor ────────────────────────────────────────────────
+tune:  ## Nested-CV + hyperparameter search on the NHANES L3 model
+	$(PYTHON) -m src.models.tune
+
+rigor:  ## DeLong + survey-weighted + decision-curve + fairness demo on real data
+	$(PYTHON) -m src.eval.rigor_demo
+
 # ── App ──────────────────────────────────────────────────────────────────────
 app:  ## Launch the Streamlit app on http://localhost:8501
 	streamlit run app.py
