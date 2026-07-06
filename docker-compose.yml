@@ -6,8 +6,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: diabetes-risk:0.1.0
-    container_name: diabetes-risk-app
+    image: predx:0.1.0
+    container_name: predx-app
     ports:
       - "8501:8501"
     env_file:

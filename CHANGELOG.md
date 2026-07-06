@@ -6,6 +6,11 @@ versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Rebranded the project to **PreDx** (folder `Group13_AML_FinalProject_DiabetesProject`
+  → `PreDx`; package `diabetes-risk` → `predx`; README/LICENSE/Docker/Makefile
+  references updated). No code or model behavior changed.
+
 ### Added — Phase 0: reproducibility & tooling foundation
 - Version control: `git` repository initialized with a comprehensive
   `.gitignore` (large data + `.joblib` model binaries kept out of git),

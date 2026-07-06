@@ -1,4 +1,5 @@
-# 🩺 Early Diabetes Risk Assessment — BRFSS + NHANES
+<a id="top"></a>
+# 🩺 PreDx — Early Diabetes Risk Assessment (BRFSS + NHANES)
 
 **A leakage-free, calibrated machine-learning pipeline that estimates diabetes / prediabetes risk *without a lab test*, plus a bilingual (TR / EN) Streamlit web app.**
 
@@ -197,7 +198,7 @@ streamlit run app.py     # opens http://localhost:8501
 ## Project structure
 
 ```
-diabetes_project/
+PreDx/
 ├── app.py                      Entry point — st.navigation router (TR/EN)
 ├── views/
 │   ├── risk.py                 Main screen: user input + every model's estimate
@@ -295,11 +296,11 @@ Detailed write-ups live in `reports/`: `methodology.md`, `results_summary.md`, `
 
 # 🇹🇷 Türkçe
 
-# 🩺 Erken Diyabet Risk Değerlendirmesi — BRFSS + NHANES
+# 🩺 PreDx — Erken Diyabet Risk Değerlendirmesi (BRFSS + NHANES)
 
 **Diyabet / prediyabet riskini *laboratuvar testi olmadan* tahmin eden, sızıntısız (leakage-free) ve kalibre edilmiş bir makine öğrenmesi boru hattı; ayrıca iki dilli (TR / EN) Streamlit web uygulaması.**
 
-🌐 [English ↑](#-early-diabetes-risk-assessment--brfss--nhanes) · **Türkçe**
+🌐 [English ↑](#top) · **Türkçe**
 
 <p align="center">
   <img src="readme_assets/anim_layers.gif" alt="Katmanlı AUROC animasyonu" width="720">
@@ -494,7 +495,7 @@ streamlit run app.py     # http://localhost:8501 açılır
 ## Proje yapısı
 
 ```
-diabetes_project/
+PreDx/
 ├── app.py                      Giriş noktası — st.navigation router (TR/EN)
 ├── views/
 │   ├── risk.py                 Ana ekran: kullanıcı girişi + tüm modellerin tahmini

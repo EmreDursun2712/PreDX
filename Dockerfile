@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # ─────────────────────────────────────────────────────────────────────────────
-# Reproducible serving image for the Streamlit diabetes-risk app.
+# Reproducible serving image for the PreDx Streamlit app.
 # Multi-stage: build deps into a venv, then ship a slim runtime with the app
 # code + trained model artifacts. Python 3.11 (required by the pickled models).
 # ─────────────────────────────────────────────────────────────────────────────

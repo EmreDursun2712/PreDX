@@ -3,14 +3,14 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "diabetes-risk"
+name = "predx"
 version = "0.1.0"
-description = "Leakage-free, calibrated diabetes/prediabetes screening pipeline (BRFSS + NHANES) with a bilingual Streamlit app."
+description = "PreDx — a leakage-free, calibrated diabetes/prediabetes screening pipeline (BRFSS + NHANES) with a bilingual Streamlit app."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Proprietary — portfolio use only, not for publication or clinical deployment" }
-authors = [{ name = "Group 13 — AML Final Project" }]
-keywords = ["diabetes", "screening", "machine-learning", "calibration", "brfss", "nhanes"]
+authors = [{ name = "PreDx" }]
+keywords = ["diabetes", "prediabetes", "screening", "machine-learning", "calibration", "brfss", "nhanes"]
 
 # ── Runtime (serving + core pipeline) — pinned for reproducibility ──
 # NOTE: scikit-learn is pinned to the version the shipped .joblib models were

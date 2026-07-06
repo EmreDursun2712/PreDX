@@ -1,4 +1,4 @@
-# Diabetes-risk project — task runner.
+# PreDx project — task runner.
 # Run `make` or `make help` to list targets.
 
 PYTHON ?= python
@@ -68,7 +68,7 @@ hooks:  ## Run pre-commit on all files
 
 # ── Docker ───────────────────────────────────────────────────────────────────
 docker-build:  ## Build the serving image
-	docker build -t diabetes-risk:0.1.0 .
+	docker build -t predx:0.1.0 .
 
 docker-up:  ## Build (if needed) and run the app via compose
 	docker compose up --build
