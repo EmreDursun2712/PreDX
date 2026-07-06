@@ -1,0 +1,24 @@
+# Normalize line endings across OSes; keep the repo LF-only.
+* text=auto eol=lf
+
+# Windows batch files must stay CRLF.
+*.bat text eol=crlf
+
+# Treat notebooks as text but do not diff their JSON noise by default.
+*.ipynb text
+*.ipynb linguist-language=Python
+
+# Binary assets — never try to merge/diff these.
+*.png binary
+*.jpg binary
+*.gif binary
+*.joblib binary
+*.xpt binary
+*.XPT binary
+*.parquet binary
+
+# Language stats: don't count data/figures toward the language breakdown.
+outputs/figures/** linguist-generated=true
+readme_assets/** linguist-generated=true
+codebooks/** linguist-documentation=true
+reports/** linguist-documentation=true

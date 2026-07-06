@@ -1,0 +1,13 @@
+boyut,grup,n,pozitif_oran,AUROC,Brier,Balanced_Acc
+GENEL,Tüm yetişkinler,9564,0.377,0.82,0.18,0.743
+Cinsiyet,Erkek,4590,0.39,0.808,0.189,0.731
+Cinsiyet,Kadın,4974,0.365,0.831,0.172,0.753
+Irk,Meksika kökenli,1455,0.37,0.823,0.179,0.751
+Irk,Diğer Hispanik,973,0.401,0.83,0.18,0.745
+Irk,Beyaz (NH),4029,0.321,0.816,0.174,0.742
+Irk,Siyahi (NH),2007,0.494,0.792,0.198,0.702
+Irk,Asyalı (NH),665,0.37,0.832,0.177,0.752
+Irk,Diğer/Çok ırklı,435,0.336,0.841,0.165,0.785
+Yaş grubu,18–40,3547,0.142,0.78,0.112,0.605
+Yaş grubu,41–60,3037,0.421,0.762,0.214,0.684
+Yaş grubu,60+,2980,0.612,0.703,0.225,0.564

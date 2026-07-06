@@ -1,0 +1,16 @@
+Copyright (c) 2026 Group 13 — AML Final Project
+
+PROPRIETARY / ALL RIGHTS RESERVED — PORTFOLIO USE ONLY
+
+This project is a private portfolio and academic work. It is not published,
+not open-source, and not licensed for redistribution, commercial use, or
+deployment. No permission is granted to copy, modify, distribute, or use this
+software or its models except by the authors for portfolio and educational
+purposes.
+
+The underlying survey data (BRFSS, NHANES) are public, de-identified datasets
+released by the U.S. CDC/NCHS and are subject to their respective terms.
+
+MEDICAL DISCLAIMER: This software produces a screening risk estimate, not a
+medical diagnosis. It must not be used for clinical decision-making. Diagnostic
+values (e.g., HbA1c, fasting glucose) are never used as model inputs.

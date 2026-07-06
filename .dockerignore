@@ -1,0 +1,49 @@
+# Keep the build context small. The serving image needs code + model .joblib
+# files only; raw data and dev cruft must never enter the image.
+
+# Version control & CI
+.git/
+.github/
+.gitignore
+.gitattributes
+
+# Large raw/processed data (not needed to serve the app)
+data/
+
+# Notebooks & research assets
+notebooks/
+readme_assets/
+reports/
+codebooks/
+outputs/figures/
+outputs/*.csv
+
+# Python / tooling caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+.ipynb_checkpoints/
+mlruns/
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Docs that don't affect runtime
+*.md
+!README.md

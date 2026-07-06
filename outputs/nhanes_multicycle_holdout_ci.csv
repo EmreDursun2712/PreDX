@@ -1,0 +1,13 @@
+dataset,tag,layer,model,n_features,metric,point,ci_lo,ci_hi,ci_width,n_boot,AUROC_95CI
+NHANES_MC,holdout_3class,L3_+lifestyle,logreg,22,AUROC_macro_ovr,0.7906,0.7825,0.7996,0.0171,400,"0.791 [0.782, 0.800]"
+NHANES_MC,holdout_3class,L3_+lifestyle,logreg,22,AUPRC_macro,0.5403,0.5281,0.5541,0.026,400,"0.540 [0.528, 0.554]"
+NHANES_MC,holdout_3class,L3_+lifestyle,random_forest,22,AUROC_macro_ovr,0.7959,0.7882,0.8037,0.0155,400,"0.796 [0.788, 0.804]"
+NHANES_MC,holdout_3class,L3_+lifestyle,random_forest,22,AUPRC_macro,0.5532,0.5415,0.5672,0.0257,400,"0.553 [0.541, 0.567]"
+NHANES_MC,holdout_3class,L3_+lifestyle,lightgbm,22,AUROC_macro_ovr,0.7907,0.7833,0.7992,0.0159,400,"0.791 [0.783, 0.799]"
+NHANES_MC,holdout_3class,L3_+lifestyle,lightgbm,22,AUPRC_macro,0.5452,0.5338,0.5592,0.0254,400,"0.545 [0.534, 0.559]"
+NHANES_MC,holdout_binary,L3_+lifestyle,logreg,22,AUROC,0.8175,0.8078,0.8272,0.0194,400,"0.818 [0.808, 0.827]"
+NHANES_MC,holdout_binary,L3_+lifestyle,logreg,22,AUPRC,0.6729,0.6515,0.6942,0.0427,400,"0.673 [0.651, 0.694]"
+NHANES_MC,holdout_binary,L3_+lifestyle,random_forest,22,AUROC,0.8186,0.8099,0.8276,0.0177,400,"0.819 [0.810, 0.828]"
+NHANES_MC,holdout_binary,L3_+lifestyle,random_forest,22,AUPRC,0.6764,0.6551,0.696,0.0409,400,"0.676 [0.655, 0.696]"
+NHANES_MC,holdout_binary,L3_+lifestyle,lightgbm,22,AUROC,0.8195,0.8112,0.8289,0.0177,400,"0.820 [0.811, 0.829]"
+NHANES_MC,holdout_binary,L3_+lifestyle,lightgbm,22,AUPRC,0.6789,0.6585,0.697,0.0385,400,"0.679 [0.658, 0.697]"

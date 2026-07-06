@@ -1,0 +1,25 @@
+# Reproducible local run of the Streamlit app:  docker compose up --build
+# Opens the app on http://localhost:8501
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: diabetes-risk:0.1.0
+    container_name: diabetes-risk-app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    # Swap trained models without rebuilding the image (models are gitignored
+    # artifacts). Comment out to use the models baked into the image.
+    # volumes:
+    #   - ./outputs:/app/outputs:ro

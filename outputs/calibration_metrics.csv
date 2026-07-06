@@ -1,0 +1,5 @@
+unit,model,n,brier_uncal,brier_cal,auroc_uncal,auroc_cal,ece_uncal,ece_cal
+nj_lgbm,NHANES-J · LightGBM,6045,0.1742,0.1665,0.8196,0.8234,0.0682,0.0105
+nj_logreg,NHANES-J · LogReg,6045,0.1667,0.1615,0.8338,0.8328,0.0692,0.0099
+mc_lgbm,NHANES-MC · LightGBM,55416,0.1637,0.1516,0.838,0.84,0.0933,0.0045
+brfss_lgbm,BRFSS · LightGBM (200K),50000,0.1816,0.111,0.8021,0.803,0.2315,0.0028
