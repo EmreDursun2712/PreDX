@@ -207,6 +207,12 @@ pip install -r requirements.txt
 streamlit run app.py     # opens http://localhost:8501
 ```
 
+There is also a **standalone, self-contained premium web interface** at
+[`web/index.html`](web/index.html) — a single file (zero external requests, TR/EN,
+light+dark, animated risk gauge, SHAP-style personal contributions) that runs by just
+opening it in a browser. It uses a transparent front-end scoring approximation for the
+interactive demo; the Streamlit app serves the calibrated LightGBM models.
+
 ---
 
 ## Project structure
@@ -214,6 +220,7 @@ streamlit run app.py     # opens http://localhost:8501
 ```
 PreDx/
 ├── app.py                      Entry point — st.navigation router (TR/EN)
+├── web/index.html              Standalone premium web UI (self-contained, TR/EN)
 ├── views/
 │   ├── risk.py                 Main screen: user input + every model's estimate
 │   └── modeli_anla.py          "Understand the Model" page
@@ -530,6 +537,12 @@ pip install -r requirements.txt
 streamlit run app.py     # http://localhost:8501 açılır
 ```
 
+Ayrıca **bağımsız, tek dosyalık premium web arayüzü** [`web/index.html`](web/index.html)
+mevcut — sıfır dış istek, TR/EN, açık+koyu tema, animasyonlu risk göstergesi ve
+SHAP-tarzı kişisel katkılarla, tarayıcıda açınca çalışır. Etkileşimli demo için şeffaf
+bir istemci-tarafı skorlama yaklaşımı kullanır; Streamlit uygulaması kalibre LightGBM
+modellerini sunar.
+
 ---
 
 ## Proje yapısı
@@ -537,6 +550,7 @@ streamlit run app.py     # http://localhost:8501 açılır
 ```
 PreDx/
 ├── app.py                      Giriş noktası — st.navigation router (TR/EN)
+├── web/index.html              Bağımsız premium web arayüzü (tek dosya, TR/EN)
 ├── views/
 │   ├── risk.py                 Ana ekran: kullanıcı girişi + tüm modellerin tahmini
 │   └── modeli_anla.py          "Modeli Anla" sayfası
