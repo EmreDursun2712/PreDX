@@ -28,14 +28,25 @@ from sklearn.model_selection import cross_val_predict
 from sklearn.pipeline import Pipeline
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.config import (NHANES_PROC, OUTPUTS, FIGURES, SEED,
-                        NHANES_CATEGORICAL, NHANES_LAYERS_MAIN, NHANES_LEAKAGE)
-from src.features.imputation import build_preprocessor
-from src.eval.stats import delong_test, auroc_ci
-from src.eval.survey_weighted import weighted_report
-from src.eval.clinical_utility import (operating_point_table, best_threshold,
-                                       decision_curve, plot_decision_curve)
+from src.config import (
+    FIGURES,
+    NHANES_CATEGORICAL,
+    NHANES_LAYERS_MAIN,
+    NHANES_LEAKAGE,
+    NHANES_PROC,
+    OUTPUTS,
+    SEED,
+)
+from src.eval.clinical_utility import (
+    best_threshold,
+    decision_curve,
+    operating_point_table,
+    plot_decision_curve,
+)
 from src.eval.fairness import audit_mitigation, equity_gap
+from src.eval.stats import auroc_ci, delong_test
+from src.eval.survey_weighted import weighted_report
+from src.features.imputation import build_preprocessor
 
 RACE_LAB = {1: "Mexican", 2: "Other Hispanic", 3: "White(NH)",
             4: "Black(NH)", 6: "Asian(NH)", 7: "Other/Multi"}
@@ -101,7 +112,7 @@ def main():
     dca.to_csv(OUTPUTS / "rigor_decision_curve.csv", index=False)
     plot_decision_curve(dca, "Decision curve — NHANES-J L3 (logreg surrogate)",
                         FIGURES / "rigor_decision_curve.png")
-    print(f"[DCA] wrote rigor_decision_curve.csv + figure")
+    print("[DCA] wrote rigor_decision_curve.csv + figure")
 
     # 5) Fairness mitigation by sex / race / age
     d["sex_lab"] = d["sex"].map(SEX_LAB)

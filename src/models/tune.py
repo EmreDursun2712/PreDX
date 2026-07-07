@@ -22,10 +22,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import loguniform, randint
-from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import (
-    RandomizedSearchCV, StratifiedKFold, cross_val_score,
+    RandomizedSearchCV,
+    StratifiedKFold,
+    cross_val_score,
 )
 from sklearn.pipeline import Pipeline
 
@@ -161,8 +163,13 @@ def nested_cv_score(name, X, y, features, categorical, *,
 
 def main():
     """Tune LR/RF (+ LightGBM if available) on the NHANES multi-cycle L3 model."""
-    from src.config import (NHANES_PROC, OUTPUTS, NHANES_CATEGORICAL,
-                            NHANES_LAYERS_MAIN, NHANES_LEAKAGE)
+    from src.config import (
+        NHANES_CATEGORICAL,
+        NHANES_LAYERS_MAIN,
+        NHANES_LEAKAGE,
+        NHANES_PROC,
+        OUTPUTS,
+    )
     csv = NHANES_PROC / "nhanes_all_cycles_main_imputed.csv"
     if not csv.exists():
         print(f"MISSING: {csv}\nRun: make data")
@@ -173,12 +180,17 @@ def main():
     X = df[feats].copy()
     y = df["target_binary"].astype(int).to_numpy()
 
-    models = ["logreg", "random_forest"]
+    # Headline families only: logistic regression (interpretable baseline) and
+    # LightGBM (headline). Random forest is dropped here — nested-CV re-tunes it
+    # inside every fold, and RF on the 55k-row multi-cycle set makes the search
+    # impractically slow while never being the reported headline model. Add it
+    # back explicitly if a full three-family nested comparison is needed.
+    models = ["logreg"]
     try:
         import lightgbm  # noqa: F401
         models.append("lightgbm")
     except Exception:
-        print("(lightgbm not installed — tuning LR/RF only)")
+        print("(lightgbm not installed — tuning LR only)")
 
     print(f"Tuning backend: {'optuna' if _HAS_OPTUNA else 'sklearn RandomizedSearchCV'}")
     rows = []

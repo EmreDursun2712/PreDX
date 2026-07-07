@@ -4,20 +4,21 @@ One-hot sütunları orijinal özelliğe toplanır, % olarak normalize edilir.
 """
 import sys
 from pathlib import Path
-import numpy as np
+
+import matplotlib
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.ensemble import RandomForestClassifier
-import matplotlib
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.config import NHANES_PROC, FIGURES, SEED, NHANES_CATEGORICAL
+from src.config import FIGURES, NHANES_CATEGORICAL, NHANES_PROC, SEED
 
 # App L3 = yaşam tarzı, KLİNİK YOK (uygulamanın gerçekte kullandığı tarama katmanı)
 FEATS = ["age", "sex", "race", "BMI", "waist", "education", "income_poverty_ratio",
@@ -58,7 +59,7 @@ rf.fit(Xt, y)
 # one-hot sütun adlarını orijinal özelliğe eşle
 names = list(num) + list(pre.named_transformers_["cat"].named_steps["ohe"].get_feature_names_out(cat))
 imp = rf.feature_importances_
-agg = {}
+agg: dict[str, float] = {}
 for n, v in zip(names, imp):
     base = n
     if n not in num:                       # "race_2" -> "race"
@@ -68,7 +69,7 @@ for n, v in zip(names, imp):
     agg[base] = agg.get(base, 0.0) + v
 total = sum(agg.values())
 agg = {k: 100 * v / total for k, v in agg.items()}
-order = sorted(agg, key=agg.get)           # küçükten büyüğe (barh alttan üste)
+order = sorted(agg, key=lambda k: agg[k])  # küçükten büyüğe (barh alttan üste)
 
 for li, (suffix) in enumerate(["", "_en"]):
     labels = [LABELS.get(k, (k, k))[li] for k in order]

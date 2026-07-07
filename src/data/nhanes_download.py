@@ -54,7 +54,7 @@ def download_module(module: str, dest_dir: Path = NHANES_RAW) -> Path:
             return fpath
         print(f"  cached file invalid ({len(head)} bytes head), redownloading")
 
-    last_err = None
+    last_err: Exception | None = None
     for pattern in URL_PATTERNS:
         url = pattern.format(m=module)
         try:

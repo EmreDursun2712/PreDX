@@ -129,7 +129,7 @@ Why these metrics:
   python -m src.models.train_brfss
   python -m src.models.train_nhanes
   ```
-- A self-contained Google Colab notebook (`notebooks/diabetes_pipeline_colab.ipynb`) bundles all of the above for users without a local environment.
+- The `notebooks/` directory (`01_exploration_visualization`, `02_preprocessing`, `03_modeling_evaluation`) walks through the flow; `make data && make train && make eval` reproduces it end to end.
 
 ## 10. Limitations
 
@@ -293,7 +293,7 @@ Bu metriklerin nedeni:
   python -m src.models.train_brfss
   python -m src.models.train_nhanes
   ```
-- Yerel ortamı olmayan kullanıcılar için yukarıdakilerin tamamını paketleyen, kendi kendine yeten bir Google Colab not defteri (`notebooks/diabetes_pipeline_colab.ipynb`) vardır.
+- `notebooks/` klasörü (`01_exploration_visualization`, `02_preprocessing`, `03_modeling_evaluation`) akışı gösterir; `make data && make train && make eval` uçtan uca yeniden üretir.
 
 ## 10. Sınırlamalar
 

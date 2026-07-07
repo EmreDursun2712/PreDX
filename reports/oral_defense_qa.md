@@ -98,8 +98,8 @@ SMOTE synthesizes data in feature space; with one-hot encoded categoricals and s
 - Preprocessing lives inside `sklearn.Pipeline` so it cannot drift between train and test.
 - All cleaning logic is in one file (`src/data/nhanes_clean.py`) with per-module functions and a single `assemble()` call.
 - Fitted models are persisted to `outputs/model_*.joblib`.
-- The full pipeline can be re-run with a handful of commands (see `PROJECT_README.md`).
-- A self-contained Colab notebook (`notebooks/diabetes_pipeline_colab.ipynb`) reproduces the entire flow without a local install.
+- The full pipeline can be re-run with a handful of commands (see `README.md` → Quick start, or the `Makefile`: `make data && make train && make eval`).
+- The `notebooks/` directory (`01_exploration_visualization`, `02_preprocessing`, `03_modeling_evaluation`) walks through the flow step by step.
 
 **Q22. What if a NHANES module is missing or its URL changes?**
 `src/data/nhanes_download.py` catches per-file failures with a warning and continues. Module URLs are centralized in `src/config.py` (`NHANES_BASE_URL` + `NHANES_MODULES` dict); a change in CDC hosting requires one edit in one file.
@@ -253,8 +253,8 @@ SMOTE özellik uzayında veri sentezler; one-hot kodlu kategorikler ve standardi
 - Ön işleme `sklearn.Pipeline` içinde yaşar; böylece eğitim ve test arasında sapamaz.
 - Tüm temizlik mantığı tek bir dosyadadır (`src/data/nhanes_clean.py`); modül başına fonksiyonlar ve tek bir `assemble()` çağrısıyla.
 - Eğitilmiş modeller `outputs/model_*.joblib` olarak kalıcılaştırılır.
-- Tam boru hattı birkaç komutla yeniden çalıştırılabilir (bkz. `PROJECT_README.md`).
-- Kendi kendine yeten bir Colab not defteri (`notebooks/diabetes_pipeline_colab.ipynb`) tüm akışı yerel kurulum olmadan tekrar üretir.
+- Tam boru hattı birkaç komutla yeniden çalıştırılabilir (bkz. `README.md` → Hızlı başlangıç, veya `Makefile`: `make data && make train && make eval`).
+- `notebooks/` klasörü (`01_exploration_visualization`, `02_preprocessing`, `03_modeling_evaluation`) akışı adım adım gösterir.
 
 **S22. Bir NHANES modülü eksikse veya URL'si değişirse?**
 `src/data/nhanes_download.py` dosya başına hataları bir uyarıyla yakalar ve devam eder. Modül URL'leri `src/config.py` içinde merkezîdir (`NHANES_BASE_URL` + `NHANES_MODULES` sözlüğü); CDC barındırmasındaki bir değişiklik tek dosyada tek düzenleme gerektirir.

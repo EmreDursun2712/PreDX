@@ -13,13 +13,14 @@ BRFSS ve tez modelleri (model_brfss_*, model_nhanes_*) zaten senin makinende
 eğitildiği için onlara dokunulmaz.
 """
 from __future__ import annotations
+
 import sys
 from pathlib import Path
 
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.config import NHANES_PROC, OUTPUTS, NHANES_CYCLES
+from src.config import NHANES_CYCLES, NHANES_PROC, OUTPUTS
 
 
 def ensure_raw_multicycle():
@@ -56,6 +57,7 @@ def main():
 
     print(">> 4 katmanlı (kalibresiz) NHANES modelleri eğitiliyor...")
     import importlib
+
     import src.app.train_app_models as tam
     importlib.reload(tam)
     tam.main()

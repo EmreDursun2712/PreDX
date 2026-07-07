@@ -12,30 +12,45 @@ Outputs:
   outputs/model_nhanes_mc_*.joblib
 """
 from __future__ import annotations
+
 import sys
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
-import joblib
-from sklearn.model_selection import train_test_split
 import shap
+from sklearn.model_selection import train_test_split
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.config import (NHANES_PROC, OUTPUTS, FIGURES, SEED,
-                         CLASSES_3, CLASSES_BIN,
-                         NHANES_LAYERS_MAIN, NHANES_LAYERS_EXTENDED,
-                         NHANES_CATEGORICAL, NHANES_LEAKAGE)
-from src.eval.metrics import (predict_proba_aligned, score_multiclass,
-                                score_binary, plot_confusion, plot_roc_multi,
-                                plot_roc_binary, plot_calibration)
+import matplotlib
+
+from src.config import (
+    CLASSES_3,
+    CLASSES_BIN,
+    FIGURES,
+    NHANES_LAYERS_EXTENDED,
+    NHANES_LAYERS_MAIN,
+    NHANES_LEAKAGE,
+    NHANES_PROC,
+    OUTPUTS,
+    SEED,
+)
+from src.eval.metrics import (
+    plot_calibration,
+    plot_confusion,
+    plot_roc_binary,
+    plot_roc_multi,
+    predict_proba_aligned,
+    score_binary,
+    score_multiclass,
+)
+
 # reuse the preprocessor + model factory from train_nhanes
 from src.models.train_nhanes import make_preprocessor, model_factory
 
-import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-
 from sklearn.pipeline import Pipeline
 
 

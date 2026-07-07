@@ -3,7 +3,10 @@ import numpy as np
 from sklearn.metrics import precision_score, recall_score
 
 from src.eval.clinical_utility import (
-    best_threshold, decision_curve, net_benefit, operating_point,
+    best_threshold,
+    decision_curve,
+    net_benefit,
+    operating_point,
     operating_point_table,
 )
 

@@ -1,0 +1,5 @@
+train,test,kind,auroc,ci_low,ci_high
+BRFSS,BRFSS,within (OOF),0.7764,0.7734,0.7794
+NHANES,NHANES,within (OOF),0.8249,0.8214,0.8284
+BRFSS,NHANES,transfer,0.8113,0.8076,0.815
+NHANES,BRFSS,transfer,0.7588,0.7557,0.7619

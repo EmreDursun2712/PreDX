@@ -9,18 +9,20 @@ Katman: L1 demografik · L2 +vücut · L3 +yaşam tarzı (KLİNİK YOK) · L4 +k
 Teşhis değildir.
 """
 from __future__ import annotations
+
 import sys
+import warnings
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
-import joblib
-import warnings
+
 # CalibratedClassifierCV + LightGBM tahmininde çıkan zararsız uyarıyı sustur
 warnings.filterwarnings("ignore", message=".*does not have valid feature names.*")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.config import OUTPUTS, BRFSS_LAYERS, CLASSES_3
+from src.config import BRFSS_LAYERS, CLASSES_3, OUTPUTS
 
 RACE = {
     "Beyaz":            (1, 3),

@@ -2,7 +2,10 @@
 import numpy as np
 
 from src.eval.fairness import (
-    audit_mitigation, equity_gap, group_thresholds, recalibrate_by_group,
+    audit_mitigation,
+    equity_gap,
+    group_thresholds,
+    recalibrate_by_group,
 )
 
 

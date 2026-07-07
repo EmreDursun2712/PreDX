@@ -1,0 +1,13 @@
+dimension,group,n,prevalence,ece
+Sex,Female,28511,0.327,0.007
+Sex,Male,26905,0.348,0.0071
+Race,Asian(NH),3831,0.356,0.0192
+Race,Black(NH),11811,0.432,0.0119
+Race,Mexican,8850,0.313,0.011
+Race,Other Hisp.,5497,0.347,0.0151
+Race,Other/Multi,2599,0.302,0.0148
+Race,White(NH),22828,0.297,0.0057
+Age,18-40,16547,0.146,0.0074
+Age,41-60,14853,0.438,0.0062
+Age,60+,14881,0.609,0.012
+Age,<18,9135,0.077,0.0044

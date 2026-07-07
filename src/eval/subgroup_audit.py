@@ -8,20 +8,22 @@ Modelin held-out test seti (SEED=42, %20) üzerinde; yetişkinler (18+) için
 Çalıştırma:  python -m src.eval.subgroup_audit
 """
 from __future__ import annotations
+
 import sys
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
 import joblib
 import matplotlib
+import numpy as np
+import pandas as pd
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from sklearn.metrics import balanced_accuracy_score, brier_score_loss, roc_auc_score
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import roc_auc_score, brier_score_loss, balanced_accuracy_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.config import NHANES_PROC, OUTPUTS, FIGURES, SEED, NHANES_LAYERS_MAIN, NHANES_LEAKAGE
+from src.config import FIGURES, NHANES_LAYERS_MAIN, NHANES_LEAKAGE, NHANES_PROC, OUTPUTS, SEED
 
 DIAG = {"doctor_diabetes", "doctor_prediabetes", "health_risk_diabetes",
         "insulin_now", "diabetes_pills"}

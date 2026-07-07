@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: >-
+  This is an unpublished academic / portfolio project (screening research only,
+  not a clinical tool). If you reference it, please cite as below.
+title: >-
+  PreDx — A leakage-free, calibrated diabetes / prediabetes screening pipeline
+  (BRFSS + NHANES) with a bilingual Streamlit app
+abstract: >-
+  PreDx estimates diabetes / prediabetes risk without a lab test, using demographics,
+  anthropometrics and lifestyle. It is built with a hard target-leakage guard, layered
+  feature ablation, isotonic probability calibration, bootstrap and DeLong confidence
+  tests, survey-weighted and subgroup-equity analyses, a pre-/post-pandemic temporal
+  holdout, and nested cross-validation, run independently on BRFSS and NHANES.
+type: software
+version: "0.1.0"
+date-released: "2026-07-07"
+authors:
+  - name: "Group 13 — AML Final Project"
+    email: dursun.emre333@gmail.com
+keywords:
+  - diabetes
+  - prediabetes
+  - screening
+  - machine-learning
+  - calibration
+  - fairness
+  - BRFSS
+  - NHANES
+references:
+  - type: data
+    title: "Behavioral Risk Factor Surveillance System (BRFSS), 2020–2023"
+    authors:
+      - name: "U.S. Centers for Disease Control and Prevention (CDC)"
+    url: "https://www.cdc.gov/brfss/annual_data/"
+  - type: data
+    title: "National Health and Nutrition Examination Survey (NHANES), 2005–2023"
+    authors:
+      - name: "U.S. CDC / National Center for Health Statistics (NCHS)"
+    url: "https://wwwn.cdc.gov/nchs/nhanes/"

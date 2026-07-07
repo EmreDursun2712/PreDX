@@ -3,7 +3,9 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 
 from src.eval.survey_weighted import (
-    weighted_auroc, weighted_brier, weighted_prevalence,
+    weighted_auroc,
+    weighted_brier,
+    weighted_prevalence,
 )
 
 

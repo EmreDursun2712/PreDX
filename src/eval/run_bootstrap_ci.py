@@ -22,27 +22,37 @@ Outputs (appended incrementally):
   outputs/_ci_ledger.json        completed unit keys (for resume)
 """
 from __future__ import annotations
-import sys, json, time
+
+import json
+import sys
+import time
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
 import joblib
+import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.config import (BRFSS_DIR, NHANES_PROC, OUTPUTS, SEED,
-                        CLASSES_3, CLASSES_BIN,
-                        BRFSS_LAYERS, BRFSS_LAYERS_EXT,
-                        NHANES_LAYERS_MAIN, NHANES_LAYERS_EXTENDED,
-                        NHANES_LEAKAGE)
-from src.eval.metrics import predict_proba_aligned
+from src.config import (
+    BRFSS_DIR,
+    BRFSS_LAYERS,
+    BRFSS_LAYERS_EXT,
+    CLASSES_3,
+    CLASSES_BIN,
+    NHANES_LAYERS_EXTENDED,
+    NHANES_LAYERS_MAIN,
+    NHANES_LEAKAGE,
+    NHANES_PROC,
+    OUTPUTS,
+    SEED,
+)
 from src.eval.bootstrap import bootstrap_ci
-from src.models.train_brfss import (make_preprocessor as brfss_pre,
-                                     model_factory as brfss_model)
-from src.models.train_nhanes import (make_preprocessor as nh_pre,
-                                      model_factory as nh_model)
+from src.eval.metrics import predict_proba_aligned
+from src.models.train_brfss import make_preprocessor as brfss_pre
+from src.models.train_brfss import model_factory as brfss_model
+from src.models.train_nhanes import make_preprocessor as nh_pre
+from src.models.train_nhanes import model_factory as nh_model
 
 LABEL_3 = {0: "Normal", 1: "Prediabetes", 2: "Diabetes"}
 DIAG_VARS = {"doctor_diabetes", "doctor_prediabetes",
@@ -150,7 +160,7 @@ def catalogue():
     return cat
 
 
-DATA_CACHE = {}
+DATA_CACHE: dict = {}
 def get_df(dataset):
     if dataset in DATA_CACHE:
         return DATA_CACHE[dataset]

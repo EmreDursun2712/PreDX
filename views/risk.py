@@ -1,16 +1,27 @@
 """Diyabet Risk Tahmin Aracı — Streamlit (TR/EN). Çekirdek mantık predict_core'da."""
 import sys
+import warnings
 from pathlib import Path
 
-import warnings
 warnings.filterwarnings("ignore", message=".*does not have valid feature names.*")
-import streamlit as st
 import pandas as pd
+import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from src.app.predict_core import (predict_all, has_clinical, waist_expected_range,
-                                   LAYER_TR, RACE, EDU, INCOME, SMOKE, ACTIVITY, GENHEALTH)
 from src.app import i18n
+from src.app.predict_core import (
+    ACTIVITY,
+    EDU,
+    GENHEALTH,
+    INCOME,
+    LAYER_TR,
+    RACE,
+    SMOKE,
+    has_clinical,
+    predict_all,
+    waist_expected_range,
+)
+
 t = i18n.t
 
 i18n.language_selector()
@@ -71,8 +82,8 @@ def ada_reference(glucose, hba1c):
         return cat, ("HbA1c " + (f"{hba1c:g}%" if EN() else f"%{hba1c:g}"))
     if glucose is not None:
         cat = "Diabetes" if glucose >= 126 else "Prediabetes" if glucose >= 100 else "Normal"
-        return cat, ((f"fasting glucose {glucose:g} mg/dL" if EN()
-                      else f"açlık glukoz {glucose:g} mg/dL"))
+        return cat, (f"fasting glucose {glucose:g} mg/dL" if EN()
+                      else f"açlık glukoz {glucose:g} mg/dL")
     return None
 
 
@@ -249,10 +260,10 @@ if "res" in st.session_state:
           f"Bantlar BRFSS prevalansına (~%16) çapalı: Düşük <%{int(LOW_CUT*100)} · "
           f"Orta %{int(LOW_CUT*100)}–{int(HIGH_CUT*100)} · Yüksek >%{int(HIGH_CUT*100)}.") \
         if (brfss_l3 and brfss_l3.get("calibrated")) else ""
-    st.caption((f"Source: {src_line}. The percentage is a calibrated real probability. {bn} "
+    st.caption(f"Source: {src_line}. The percentage is a calibrated real probability. {bn} "
                 f"See the NHANES section below for the detailed 3-class breakdown." if en else
                 f"Kaynak: {src_line}. Yüzde kalibre gerçek olasılıktır. {bn} "
-                f"Ayrıntılı 3 sınıflı dağılım için aşağıdaki NHANES bölümüne bak."))
+                f"Ayrıntılı 3 sınıflı dağılım için aşağıdaki NHANES bölümüne bak.")
 
     ref = st.session_state.get("ada")
     if ref:
@@ -275,10 +286,10 @@ if "res" in st.session_state:
         pc.markdown(f'<div class="dist-pct" style="opacity:{emph}">{i18n.pct(p)}</div>', unsafe_allow_html=True)
     used = (("L4 · clinical incl." if clin else "L3 · lifestyle (no clinical entered)") if en
             else ("L4 · klinik dahil" if clin else "L3 · yaşam tarzı (klinik veri girilmedi)"))
-    st.caption((f"Source: NHANES multi-cycle, 3-class calibrated model · layer: {used}. "
+    st.caption(f"Source: NHANES multi-cycle, 3-class calibrated model · layer: {used}. "
                 f"Percentages are calibrated real probabilities (not relative scores)." if en else
                 f"Kaynak: NHANES çok-döngü, 3 sınıflı kalibre model · katman: {used}. "
-                f"Gösterilen yüzdeler kalibre edilmiş gerçek olasılıktır (göreli skor değil)."))
+                f"Gösterilen yüzdeler kalibre edilmiş gerçek olasılıktır (göreli skor değil).")
 
     st.markdown(f'<div class="section-h">{t("Katman katman risk (NHANES çok-döngü)")}</div>', unsafe_allow_html=True)
     for layer in ["L1", "L2", "L3", "L4"]:

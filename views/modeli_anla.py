@@ -1,9 +1,9 @@
 """Modeli Anla / Understand the Model — iki dilli sayfa (TR/EN).
 Modeller ne kullanır, hangi faktörler etkili, katman mantığı ve sınırlamalar."""
 import sys
+import warnings
 from pathlib import Path
 
-import warnings
 warnings.filterwarnings("ignore", message=".*does not have valid feature names.*")
 import streamlit as st
 

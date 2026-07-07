@@ -17,6 +17,14 @@ the demo scores with a **logistic-regression surrogate** using out-of-fold
 predictions; the same functions apply unchanged to the calibrated LightGBM models
 in the full environment.
 
+> **Phase 2 — these tools have now been run on the real headline models.**
+> The same DeLong / survey-weighted / MICE / fairness analyses were executed on the
+> actual **LightGBM** headline family over the **NHANES multi-cycle** headline set
+> (n = 55,416) via `make rigor-headline`. See **`rigor_headline_results.md`** for the
+> real-model numbers; the surrogate below is retained only as the fast, dependency-free
+> proof of the tooling. The real-model L3 OOF AUROC reproduces the shipped headline
+> (0.838) exactly.
+
 ---
 
 ## 1. DeLong test for AUROC differences — `src/eval/stats.py`
@@ -116,7 +124,11 @@ Artifacts: `outputs/rigor_delong.json`, `outputs/rigor_survey_weighted.csv`,
 `outputs/rigor_operating_points.csv`, `outputs/rigor_decision_curve.csv`,
 `outputs/rigor_fairness_*.csv`, `outputs/figures/rigor_decision_curve.png`.
 
-**Limitation of the demo.** Numbers above use a logistic-regression surrogate so
-the phase is runnable without the LightGBM stack. The headline project numbers
-remain those of the calibrated LightGBM models; these tools are what you now run
-*on* them.
+**On the demo surrogate.** The numbers *in this file* use a logistic-regression
+surrogate so the phase is runnable without the LightGBM stack. This is no longer the
+end of the story: **Phase 2 (`rigor_headline_results.md`, `make rigor-headline`) runs
+the identical analyses on the real calibrated LightGBM headline models**, so the
+layered ablation now carries DeLong p-values, the diagnosis-aware ceiling gap is
+significant at p < 10⁻²³⁸, survey-weighting leaves discrimination intact, MICE shows
+no gain over the median baseline, and the age-fairness gap is more than halved by
+group-specific thresholds — all on the actual headline model, not a surrogate.

@@ -18,6 +18,8 @@ Pure numpy/pandas — runnable without LightGBM/SHAP.
 """
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
 import pandas as pd
 
@@ -136,11 +138,12 @@ def weighted_report(
     ones = np.ones_like(w, dtype=float)
 
     rows = []
-    for name, fn in [
+    metrics: list[tuple[str, Callable[..., float]]] = [
         ("prevalence", weighted_prevalence),
         ("AUROC", weighted_auroc),
         ("Brier", weighted_brier),
-    ]:
+    ]
+    for name, fn in metrics:
         unw = fn(y, p, ones) if name != "prevalence" else weighted_prevalence(y, ones)
         wt = stratified_cluster_bootstrap(
             df, (lambda a, b, c, _fn=fn: _fn(a, b, c)) if name != "prevalence"

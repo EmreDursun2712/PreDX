@@ -16,16 +16,17 @@ Idempotent: var olan dosyayı atlar.
 Çalıştırma:  python -m src.app.train_app_models
 """
 from __future__ import annotations
+
 import sys
 from pathlib import Path
 
-import pandas as pd
 import joblib
+import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.config import NHANES_PROC, OUTPUTS, SEED, CLASSES_3, CLASSES_BIN
+from src.config import NHANES_PROC, OUTPUTS, SEED
 from src.models.train_nhanes import make_preprocessor, model_factory
 
 APP_L1 = ["age", "sex", "race"]

@@ -1,0 +1,16 @@
+{
+  "auroc_median": 0.838,
+  "auroc_mice": 0.8378,
+  "delong_mice_vs_median": {
+    "auroc_a": 0.8378358615212216,
+    "auroc_b": 0.8379549435534139,
+    "diff": -0.00011908203219235247,
+    "se_diff": 0.00037264351017339764,
+    "z": -0.3195601934324349,
+    "p_value": 0.7493017542341881,
+    "ci_low": -0.0008494498912047971,
+    "ci_high": 0.0006112858268200921,
+    "significant": false
+  },
+  "note": "High-missingness cols: triglycerides ~53%, alcohol ~45%."
+}

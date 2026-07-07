@@ -1,20 +1,24 @@
 """Multiclass + binary evaluation utilities."""
 from __future__ import annotations
-import json
+
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from sklearn.preprocessing import label_binarize
-from sklearn.metrics import (
-    roc_auc_score, average_precision_score, brier_score_loss,
-    balanced_accuracy_score, f1_score, confusion_matrix,
-    classification_report, roc_curve,
-)
 from sklearn.calibration import calibration_curve
+from sklearn.metrics import (
+    average_precision_score,
+    balanced_accuracy_score,
+    brier_score_loss,
+    confusion_matrix,
+    f1_score,
+    roc_auc_score,
+    roc_curve,
+)
+from sklearn.preprocessing import label_binarize
 
 
 def predict_proba_aligned(pipe, X, classes):

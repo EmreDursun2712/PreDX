@@ -26,7 +26,7 @@ import pandas as pd
 from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import balanced_accuracy_score, brier_score_loss
 
-from src.eval.clinical_utility import best_threshold, operating_point
+from src.eval.clinical_utility import best_threshold
 
 MIN_GROUP = 30  # below this a group falls back to the global threshold / no recal
 

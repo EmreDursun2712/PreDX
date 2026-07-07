@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: lint · type · test (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            requirements*.txt
+
+      - name: Install (runtime + train + dev)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[train,dev]"
+
+      - name: Lint (ruff)
+        run: ruff check src views tests app.py
+
+      - name: Type-check (mypy)
+        run: mypy
+
+      - name: Test + coverage (fast unit tests)
+        # The `slow` model smoke tests need the .joblib artifacts (kept out of git);
+        # they self-skip when absent, so CI runs the fast, data-free suite.
+        run: pytest -m "not slow" --cov=src --cov-report=term-missing --cov-report=xml
+
+      - name: Upload coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.python-version }}
+          path: coverage.xml
+          if-no-files-found: ignore
+
+  docker:
+    name: docker build (serving image)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the serving image
+        # Validates the Dockerfile end-to-end (deps resolve, image assembles).
+        run: docker build -t predx:ci .

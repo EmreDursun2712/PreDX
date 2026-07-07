@@ -3,6 +3,7 @@
 # Ignore the contents but keep the folder documented via data/README.md.
 data/*
 !data/README.md
+!data/CHECKSUMS.sha256
 # Trained model binaries (~544 MB across 68 .joblib) are build artifacts, not source.
 outputs/*.joblib
 # Keep small, human-readable result tables and figures in git (see !exceptions below).

@@ -1,27 +1,42 @@
 """BRFSS layered modeling: 4 layers x 3 model families x 2 targets."""
 from __future__ import annotations
-import sys, json
+
+import sys
 from pathlib import Path
 
+import joblib
+import lightgbm as lgb
 import numpy as np
 import pandas as pd
-import joblib
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.impute import SimpleImputer
 from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
-import lightgbm as lgb
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.config import (BRFSS_DIR, OUTPUTS, FIGURES, SEED,
-                         CLASSES_3, CLASSES_BIN,
-                         BRFSS_LAYERS, BRFSS_LAYERS_EXT, BRFSS_CATEGORICAL)
-from src.eval.metrics import (predict_proba_aligned, score_multiclass,
-                                score_binary, plot_confusion, plot_roc_multi,
-                                plot_roc_binary, plot_calibration)
+from src.config import (
+    BRFSS_CATEGORICAL,
+    BRFSS_DIR,
+    BRFSS_LAYERS,
+    BRFSS_LAYERS_EXT,
+    CLASSES_3,
+    CLASSES_BIN,
+    FIGURES,
+    OUTPUTS,
+    SEED,
+)
+from src.eval.metrics import (
+    plot_calibration,
+    plot_confusion,
+    plot_roc_binary,
+    plot_roc_multi,
+    predict_proba_aligned,
+    score_binary,
+    score_multiclass,
+)
 
 LABEL_3 = {0: "Normal", 1: "Prediabetes", 2: "Diabetes"}
 

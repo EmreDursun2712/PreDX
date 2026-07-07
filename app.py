@@ -2,14 +2,13 @@
 Çalıştırma:  streamlit run app.py
 Sayfa içerikleri views/ altında (risk.py, modeli_anla.py)."""
 import sys
+import warnings
 from pathlib import Path
 
-import warnings
 warnings.filterwarnings("ignore", message=".*does not have valid feature names.*")
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from src.app import i18n
 
 st.set_page_config(page_title="Diyabet Risk Tahmini", page_icon="🩺", layout="centered")
 

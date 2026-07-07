@@ -3,6 +3,14 @@
 
 **A leakage-free, calibrated machine-learning pipeline that estimates diabetes / prediabetes risk *without a lab test*, plus a bilingual (TR / EN) Streamlit web app.**
 
+![CI](https://img.shields.io/badge/CI-lint%20%C2%B7%20mypy%20%C2%B7%20pytest%20%C2%B7%20docker-2ea44f)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
+![Tests](https://img.shields.io/badge/tests-38%20passing-2ea44f)
+![Core coverage](https://img.shields.io/badge/core%20coverage-78%25-2ea44f)
+![License](https://img.shields.io/badge/license-portfolio%20only-lightgrey)
+
+<sub>CI runs on GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): ruff lint · mypy · pytest + coverage gate · Docker build, on Python 3.11 & 3.12. Badges are static (this is an unpublished portfolio repo with no live Actions URL).</sub>
+
 🌐 **English** · [Türkçe ↓](#-türkçe)
 
 <p align="center">
@@ -121,7 +129,11 @@ Discrimination improves monotonically as information is added — and the patter
 
 **Reading the ablation:** anthropometrics (BMI/waist) is the one block that separates significantly on its own across datasets; lifestyle adds a consistent but smaller increment. NHANES starts higher (its target is biochemical truth, not self-report) and saturates earlier; BRFSS starts lower but gains more from lifestyle data.
 
-**3-class & the diagnosis-aware ceiling (NHANES-MC, macro AUROC):** the leakage-free L3 model reaches **0.807–0.811**; adding diagnosis-aware variables (L4) lifts it to **0.860** — a gap of only **+0.049**. The leakage-free model already captures ~94% of the achievable signal *without* leaky variables.
+**Every increment is statistically significant (paired DeLong, real LightGBM OOF, NHANES-MC).** On the same patients, each block adds a significant increment — not just non-overlapping CIs: L2 vs L1 Δ +0.0267 (p ≈ 1×10⁻¹³⁰), L3 vs L2 Δ +0.0144 (p ≈ 1×10⁻⁶⁷). Full table in [`reports/rigor_headline_results.md`](reports/rigor_headline_results.md).
+
+**The headline number is nested-CV confirmed, not a lucky split.** Nested cross-validation (outer 5-fold, inner 3-fold Optuna re-tuning) on NHANES-MC L3 — which also absorbs training-split and hyperparameter-choice variance — puts LightGBM at **0.841 ± 0.002**, matching the single-split 0.835 headline. The σ ≈ 0.002 spread shows the result is stable across folds.
+
+**3-class & the diagnosis-aware ceiling (NHANES-MC, macro AUROC):** the leakage-free L3 model reaches **0.807–0.811**; adding diagnosis-aware variables (L4) lifts it to **0.860** — a gap of only **+0.049**. The leakage-free model already captures ~94% of the achievable signal *without* leaky variables. On the **binary** target the same ceiling is now tested with DeLong: leakage-free L3 **0.838** → diagnosis-aware L4 **0.866**, a real +0.028 (p ≈ 3×10⁻²³⁹) — the leakage-free screening model reaches ~97% of the diagnosis-aware ceiling's discrimination.
 
 > **Why Logistic Regression sometimes wins.** On single-cycle NHANES-J (6k rows) logistic regression matches or beats LightGBM; only at multi-cycle scale (55k rows) do gradient-boosted trees take the lead. Reporting all three families shows the result was not "throw LightGBM at it and report the best."
 
@@ -163,6 +175,8 @@ Performance is measured separately by sex, race and age on the held-out adult te
 - **Sex** — negligible gap (ΔAUROC 0.023; women slightly better).
 - **Race** — moderate, worth monitoring. The lowest performance is in the **Black (NH)** group (AUROC 0.792 vs 0.820 overall) — which also has the highest diabetes rate (~49%). A classic equity signal: weaker discrimination exactly where risk is most common.
 - **Age** — the largest disparity (AUROC 0.703 in 60+), but **largely a base-rate effect**: diabetes prevalence rises from 14% (18–40) to 61% (60+), so ranking individuals gets intrinsically harder and a fixed 0.5 threshold sits poorly. Group-specific thresholds / calibration are recommended for older adults.
+
+**Mitigation is implemented, not just recommended.** On the real headline model, group-specific (Youden) thresholds **more than halve** the age balanced-accuracy gap (0.147 → 0.066; 60+ 0.563 → 0.648), and per-group isotonic recalibration lowers Brier in every subgroup. Details in [`reports/rigor_headline_results.md`](reports/rigor_headline_results.md).
 
 ---
 
@@ -223,7 +237,9 @@ PreDx/
 ├── reports/                    methodology · results · CIs · calibration · equity · Q&A
 ├── readme_assets/              Figures & GIF used in this README
 ├── HOW_TO_RUN_APP.md           App run guide
-└── PROJECT_README.md           Original project README
+├── MODEL_CARD.md               Model card — intended use, metrics, equity, caveats
+├── DATASHEET.md                Dataset datasheet — BRFSS + NHANES
+└── CITATION.cff                How to cite this project
 ```
 
 ---
@@ -268,11 +284,35 @@ streamlit run app.py
 
 ---
 
+## Deployment & governance
+
+**Run it as a container** (reproducible, non-root, health-checked):
+
+```bash
+make docker-up          # docker compose up --build → http://localhost:8501
+```
+
+**Deploy the app** (the path, though this portfolio build is intentionally not published):
+- **Streamlit Community Cloud** — point it at this repo with `app.py` as the entry;
+  add the calibrated `.joblib` models (kept out of git) via a release asset or
+  `make rebuild-models` in a setup step.
+- **Hugging Face Spaces** (Streamlit SDK) — same `app.py`; ship the models as Space
+  files or an LFS-tracked release. A `Dockerfile` Space can reuse the one here as-is.
+
+**Governance docs** (publishable-grade, standardized):
+- [`MODEL_CARD.md`](MODEL_CARD.md) — intended use, metrics, subgroup equity, caveats (Mitchell et al.).
+- [`DATASHEET.md`](DATASHEET.md) — BRFSS + NHANES composition, collection, cleaning (Gebru et al.).
+- [`CITATION.cff`](CITATION.cff) — how to cite. · [`LICENSE`](LICENSE) — portfolio-only.
+- **Reproducible data:** `make verify-data` checks the derived tables against
+  [`data/CHECKSUMS.sha256`](data/CHECKSUMS.sha256).
+
+---
+
 ## Limitations
 
-1. **Survey weights are not used** — estimates describe the respondent pool, not the formal US population.
-2. **Simple imputation** (median / mode), performed inside each fold to avoid leakage.
-3. **US data only** — no external validation for Türkiye or other populations.
+1. **Survey weights** — the headline models are unweighted (they describe the respondent pool). A **survey-weighted evaluation** is now reported: population-representative prevalence 0.324 [0.311, 0.339] vs 0.395 unweighted, with **discrimination unchanged** (weighted AUROC 0.814, CI contains the unweighted 0.820). See [`reports/rigor_headline_results.md`](reports/rigor_headline_results.md).
+2. **Simple imputation** (median / mode), inside each fold to avoid leakage — and now **shown to be sufficient**: MICE (`IterativeImputer`) gives no measurable gain on the headline model (Δ AUROC −0.0001, p = 0.75).
+3. **US data only** — no non-US cohort. But **cross-dataset external validation** is now reported: a model trained on one CDC survey and tested on the other (different population, instrument **and** target definition) **retains ~98% of its discrimination** in both directions (see [`reports/external_validation.md`](reports/external_validation.md)). A true Türkiye/other-population cohort remains the only stronger test.
 4. **Binary is easier than 3-class** — a high binary score is expected; prediabetes detection is the hard part.
 5. **BRFSS is self-report** — it misses undiagnosed diabetes and does not include family history.
 6. **Cross-sectional** — predicts current status, not future incidence (longitudinal modeling is future work).
@@ -287,7 +327,7 @@ streamlit run app.py
 - **FINDRISC** — Lindström & Tuomilehto, *Diabetes Care*, 2003.
 - **LightGBM** — Ke et al., *NeurIPS*, 2017. · **SHAP** — Lundberg & Lee, *NeurIPS*, 2017.
 
-Detailed write-ups live in `reports/`: `methodology.md`, `results_summary.md`, `confidence_intervals.md`, `calibration_cv.md`, `subgroup_equity.md`, `oral_defense_qa.md`.
+Detailed write-ups live in `reports/`: `methodology.md`, `results_summary.md`, `confidence_intervals.md`, `calibration_cv.md`, `subgroup_equity.md`, `oral_defense_qa.md`, `scientific_rigor.md`, **`rigor_headline_results.md`** (DeLong / survey-weighted / MICE / fairness on the real LightGBM headline models), and **`external_validation.md`** (cross-dataset transfer, subgroup calibration, decision-curve).
 
 <br>
 
@@ -520,7 +560,9 @@ PreDx/
 ├── reports/                    metodoloji · sonuçlar · GA · kalibrasyon · eşitlik · S&C
 ├── readme_assets/              Bu README'de kullanılan figürler & GIF
 ├── HOW_TO_RUN_APP.md           Uygulama çalıştırma kılavuzu
-└── PROJECT_README.md           Orijinal proje README'si
+├── MODEL_CARD.md               Model card — amaç, metrik, eşitlik, uyarılar
+├── DATASHEET.md                Veri seti datasheet'i — BRFSS + NHANES
+└── CITATION.cff                Bu proje nasıl atıf alır
 ```
 
 ---
@@ -565,11 +607,36 @@ streamlit run app.py
 
 ---
 
+## Dağıtım & yönetişim
+
+**Konteyner olarak çalıştır** (tekrarlanabilir, root-olmayan, health-check'li):
+
+```bash
+make docker-up          # docker compose up --build → http://localhost:8501
+```
+
+**Uygulamayı dağıt** (yol gösterimi; bu portfolyo sürümü kasıtlı olarak yayınlanmaz):
+- **Streamlit Community Cloud** — repo'yu `app.py` giriş noktasıyla bağla; kalibre
+  `.joblib` modellerini (git'te tutulmaz) bir release varlığı olarak ya da kurulum
+  adımında `make rebuild-models` ile ekle.
+- **Hugging Face Spaces** (Streamlit SDK) — aynı `app.py`; modelleri Space dosyası
+  veya LFS-release olarak gönder. Docker Space, buradaki `Dockerfile`'ı olduğu gibi
+  kullanabilir.
+
+**Yönetişim belgeleri** (yayınlanabilir düzey, standart):
+- [`MODEL_CARD.md`](MODEL_CARD.md) — amaç, metrikler, alt-grup eşitliği, uyarılar (Mitchell ve diğ.).
+- [`DATASHEET.md`](DATASHEET.md) — BRFSS + NHANES içerik, toplama, temizlik (Gebru ve diğ.).
+- [`CITATION.cff`](CITATION.cff) — nasıl atıf verilir. · [`LICENSE`](LICENSE) — yalnız portfolyo.
+- **Tekrarlanabilir veri:** `make verify-data`, türetilmiş tabloları
+  [`data/CHECKSUMS.sha256`](data/CHECKSUMS.sha256) ile karşılaştırır.
+
+---
+
 ## Sınırlamalar
 
-1. **Anket (survey) ağırlıkları kullanılmadı** — tahminler yanıtlayıcı havuzunu tanımlar, resmi ABD nüfusunu değil.
-2. **Basit imputation** (medyan / mode), sızıntıyı önlemek için her fold içinde yapılır.
-3. **Yalnızca ABD verisi** — Türkiye veya diğer nüfuslar için dış doğrulama yoktur.
+1. **Anket (survey) ağırlıkları** — başlık modeller ağırlıksızdır (yanıtlayıcı havuzunu tanımlar). Artık **survey-weighted değerlendirme** raporlanıyor: nüfus-temsili prevalans 0.324 [0.311, 0.339] (ağırlıksız 0.395), ve **ayrıştırma değişmiyor** (ağırlıklı AUROC 0.814, GA ağırlıksız 0.820'yi içeriyor). Bkz. [`reports/rigor_headline_results.md`](reports/rigor_headline_results.md).
+2. **Basit imputation** (medyan / mode), her fold içinde — ve artık **yeterli olduğu gösterildi**: MICE (`IterativeImputer`) başlık modelde ölçülebilir kazanç sağlamıyor (Δ AUROC −0.0001, p = 0.75).
+3. **Yalnızca ABD verisi** — ABD-dışı kohort yok. Ama artık **çapraz-veri dış doğrulama** raporlanıyor: bir CDC anketinde eğitilip diğerinde test edilen model (farklı nüfus, ölçüm aracı **ve** hedef tanımı) her iki yönde de **ayrıştırmanın ~%98'ini korur** (bkz. [`reports/external_validation.md`](reports/external_validation.md)). Gerçek bir Türkiye/başka-nüfus kohortu yalnızca daha güçlü bir testtir.
 4. **Binary, 3-sınıftan kolaydır** — yüksek binary skor beklenir; zor olan kısım prediyabet tespitidir.
 5. **BRFSS öz-bildirimdir** — tanı konmamış diyabeti kaçırır ve aile öyküsünü içermez.
 6. **Kesitsel (cross-sectional)** — mevcut durumu tahmin eder, gelecekteki insidansı değil (uzunlamasına modelleme gelecek çalışmadır).
@@ -584,4 +651,4 @@ streamlit run app.py
 - **FINDRISC** — Lindström & Tuomilehto, *Diabetes Care*, 2003.
 - **LightGBM** — Ke et al., *NeurIPS*, 2017. · **SHAP** — Lundberg & Lee, *NeurIPS*, 2017.
 
-Ayrıntılı yazılar `reports/` altında: `methodology.md`, `results_summary.md`, `confidence_intervals.md`, `calibration_cv.md`, `subgroup_equity.md`, `oral_defense_qa.md`.
+Ayrıntılı yazılar `reports/` altında: `methodology.md`, `results_summary.md`, `confidence_intervals.md`, `calibration_cv.md`, `subgroup_equity.md`, `oral_defense_qa.md`, `scientific_rigor.md`, **`rigor_headline_results.md`** (gerçek LightGBM başlık modelinde DeLong / survey-weighted / MICE / fairness), ve **`external_validation.md`** (çapraz-veri transfer, alt-grup kalibrasyon, decision-curve).

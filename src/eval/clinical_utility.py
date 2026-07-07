@@ -76,6 +76,10 @@ def best_threshold(y_true, proba, criterion: str = "youden") -> dict:
         val = op["youden_j"] if criterion == "youden" else op["f1"]
         if val == val and val > best_val:
             best_val, best = val, op
+    # cands always contains 0.0 and 1.0, so best is set unless every score is NaN;
+    # fall back to the 0.5 operating point to keep a concrete dict return.
+    if best is None:
+        best = operating_point(y_true, proba, 0.5)
     return best
 
 

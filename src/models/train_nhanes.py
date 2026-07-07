@@ -1,31 +1,47 @@
 """NHANES J: Main (leakage-free) + Extended (diagnosis-aware) layered modeling."""
 from __future__ import annotations
-import sys, json
+
+import sys
 from pathlib import Path
 
+import joblib
+import lightgbm as lgb
 import numpy as np
 import pandas as pd
-import joblib
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.impute import SimpleImputer
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
-import lightgbm as lgb
 import shap
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.config import (NHANES_PROC, OUTPUTS, FIGURES, SEED,
-                         CLASSES_3, CLASSES_BIN,
-                         NHANES_LAYERS_MAIN, NHANES_LAYERS_EXTENDED,
-                         NHANES_CATEGORICAL, NHANES_LEAKAGE)
-from src.eval.metrics import (predict_proba_aligned, score_multiclass,
-                                score_binary, plot_confusion, plot_roc_multi,
-                                plot_roc_binary, plot_calibration)
-
 import matplotlib
+
+from src.config import (
+    CLASSES_3,
+    CLASSES_BIN,
+    FIGURES,
+    NHANES_CATEGORICAL,
+    NHANES_LAYERS_EXTENDED,
+    NHANES_LAYERS_MAIN,
+    NHANES_LEAKAGE,
+    NHANES_PROC,
+    OUTPUTS,
+    SEED,
+)
+from src.eval.metrics import (
+    plot_calibration,
+    plot_confusion,
+    plot_roc_binary,
+    plot_roc_multi,
+    predict_proba_aligned,
+    score_binary,
+    score_multiclass,
+)
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
